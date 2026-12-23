@@ -1,6 +1,6 @@
 ---
 name: project-map
-description: Keep a long-running project's destination, decisions, open tickets, glossary, and key living docs in a small local-markdown map under `.project-map/`, carry the work from decisions to a spec, tracer-bullet build tickets, and one ticket per session, and catch living docs that have gone stale against the code. Use when `.project-map/` exists or the user asks to start a project map; not for one-off tasks.
+description: Keep a long-running project's destination, decisions, open tickets, glossary, and key living docs in a small local-markdown map under `.project-map/`, carry the work from decisions to a spec and tracer-bullet build tickets, and catch living docs that have gone stale against the code. Use when `.project-map/` exists or the user asks to start a project map; not for one-off tasks.
 ---
 
 # Project map
@@ -64,12 +64,12 @@ When evidence shows a closed decision was wrong, do not design around it. Open a
 
 ## Pipeline
 
-A destination usually moves through four steps, each in its own session when the work is large. Small work that fits one session skips the spec and goes straight to one build ticket. Read a step's section in [references/pipeline.md](references/pipeline.md) when you start it.
+A destination usually moves through four steps. One session can cover several steps or several build tickets; the number is not fixed. Small work that fits one session skips the spec and goes straight to one build ticket. Read a step's section in [references/pipeline.md](references/pipeline.md) when you start it.
 
 1. **Decide**: settle the decision tickets with the user and keep the domain language in `CONTEXT.md`.
 2. **Spec**: when every decision ticket inside the destination is closed, synthesize `specs/<slug>.md` without asking new questions.
 3. **Slice**: cut the next two or three tracer-bullet `build` tickets, and let the user adjust them before writing the files.
-4. **Work one build ticket**, one per session: make the end-to-end check fail, implement, run it green and keep its artifact, check against the spec, and close with evidence.
+4. **Work one build ticket** at a time: make the end-to-end check fail, implement, run it green and keep its artifact, check against the spec, and close with evidence. The same session can then take the next ticket.
 
 The script rejects a `build` ticket without acceptance checkboxes and a closed one with unchecked boxes.
 
